@@ -1,0 +1,24 @@
+S2 windows so far 131
+S3 windows so far 263
+S4 windows so far 398
+S5 windows so far 536
+S6 windows so far 673
+S7 windows so far 810
+S8 windows so far 946
+S9 windows so far 1083
+S10 windows so far 1226
+S11 windows so far 1364
+S13 windows so far 1503
+S14 windows so far 1642
+S15 windows so far 1781
+S16 windows so far 1918
+S17 windows so far 2061
+| Feature set | Accuracy | F1 (stress) | Macro F1 | Brier | F1 per subject, mean (SD) |
+|---|---|---|---|---|---|
+| ECG (HRV) | 0.750 | 0.633 | 0.722 | 0.180 | 0.631 (0.175) |
+| EDA + skin temperature | 0.776 | 0.619 | 0.730 | 0.150 | 0.594 (0.194) |
+| Respiration + ACC | 0.796 | 0.655 | 0.755 | 0.150 | 0.645 (0.205) |
+| Vest sensors (ECG + EDA + temperature) | 0.875 | 0.797 | 0.853 | 0.092 | 0.789 (0.211) |
+| Fused (all chest modalities) | 0.913 | 0.852 | 0.895 | 0.074 | 0.839 (0.144) |
+{'baseline-period normalisation': {'acc': 0.8903444929645803, 'f1': 0.8100840336134454, 'brier': 0.0810624798613557}, 'whole-session normalisation': {'acc': 0.9272197962154294, 'f1': 0.8770491803278688, 'brier': 0.05384814740958009}}
+{'ece_raw': np.float64(0.06478770106741964), 'ece_isotonic': np.float64(0.030927196687044963), 'brier_raw': 0.07439459920346625, 'brier_isotonic': 0.07262689521487979} {'ece_raw': np.float64(0.06920901244603331), 'ece_isotonic': np.float64(0.041440327516646745), 'brier_raw': 0.09237158675899697, 'brier_isotonic': 0.09428299511118607} {'windows': 2061, 'stress_windows': 614, 'subjects': 15}

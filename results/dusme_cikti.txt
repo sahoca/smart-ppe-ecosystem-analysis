@@ -1,0 +1,22 @@
+windows=13911, fall windows=589, subjects=17
+| Configuration | Precision | Recall | F1 | False alarms per ADL hour | Brier |
+|---|---|---|---|---|---|
+| waist (vest/harness) | 0.772 | 0.864 | 0.816 | 40.5 | 0.014 | fold SD 0.056 |
+| neck (helmet) | 0.815 | 0.857 | 0.835 | 31.1 | 0.011 | fold SD 0.086 |
+| ankle (boot) | 0.808 | 0.886 | 0.845 | 33.5 | 0.013 | fold SD 0.025 |
+| wrist (glove) | 0.813 | 0.708 | 0.757 | 25.9 | 0.019 | fold SD 0.107 |
+| early fusion (all four) | 0.856 | 0.829 | 0.842 | 22.2 | 0.011 | fold SD 0.113 |
+| late fusion (all four) | 0.887 | 0.890 | 0.888 | 18.1 | 0.010 | fold SD 0.027 |
+| late fusion, waist missing | 0.893 | 0.881 | 0.887 | 16.8 | 0.010 | fold SD 0.030 |
+| late fusion, neck missing | 0.894 | 0.871 | 0.882 | 16.5 | 0.011 | fold SD 0.035 |
+| late fusion, ankle missing | 0.879 | 0.842 | 0.860 | 18.4 | 0.011 | fold SD 0.049 |
+| late fusion, wrist missing | 0.856 | 0.919 | 0.886 | 24.6 | 0.010 | fold SD 0.033 |
+calibration: {'ece_raw': np.float64(0.026839371720221408), 'ece_isotonic': np.float64(0.002614405019501722), 'brier_raw': 0.00990851327187118, 'brier_isotonic': 0.008018736208508256}
+event-level waist (vest/harness) {'event_recall': 0.9215686274509803, 'false_alarms_per_adl_hour': 5.406758448060075, 'fall_trials': 255, 'adl_trial_hours': 3.3291666666666666}
+event-level neck (helmet) {'event_recall': 0.9254901960784314, 'false_alarms_per_adl_hour': 1.802252816020025, 'fall_trials': 255, 'adl_trial_hours': 3.3291666666666666}
+event-level early fusion (all four) {'event_recall': 0.8941176470588236, 'false_alarms_per_adl_hour': 0.6007509386733417, 'fall_trials': 255, 'adl_trial_hours': 3.3291666666666666}
+event-level late fusion (all four) {'event_recall': 0.9803921568627451, 'false_alarms_per_adl_hour': 0.0, 'fall_trials': 255, 'adl_trial_hours': 3.3291666666666666}
+event-level strict waist (vest/harness) {'event_recall': 0.9137254901960784, 'false_alarms_per_hour': 5.625439487459958, 'false_alarms': 20, 'hours': 3.555277777777778, 'tolerance_windows': 2}
+event-level strict neck (helmet) {'event_recall': 0.9098039215686274, 'false_alarms_per_hour': 2.812719743729979, 'false_alarms': 10, 'hours': 3.555277777777778, 'tolerance_windows': 2}
+event-level strict early fusion (all four) {'event_recall': 0.8784313725490196, 'false_alarms_per_hour': 1.6876318462379873, 'false_alarms': 6, 'hours': 3.555277777777778, 'tolerance_windows': 2}
+event-level strict late fusion (all four) {'event_recall': 0.9686274509803922, 'false_alarms_per_hour': 0.8438159231189937, 'false_alarms': 3, 'hours': 3.555277777777778, 'tolerance_windows': 2}

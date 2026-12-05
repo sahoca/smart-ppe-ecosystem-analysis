@@ -1,0 +1,150 @@
+{
+ "waist (vest/harness)": {
+  "precision": 0.7723823975720789,
+  "recall": 0.8641765704584041,
+  "f1": 0.8157051282051282,
+  "fa_per_h": 40.53445428614322,
+  "brier": 0.01446417762921429,
+  "f1_fold_sd": 0.0556254309828227
+ },
+ "neck (helmet)": {
+  "precision": 0.8145161290322581,
+  "recall": 0.8573853989813243,
+  "f1": 0.8354011579818031,
+  "fa_per_h": 31.076414952709804,
+  "brier": 0.010732517432247863,
+  "f1_fold_sd": 0.08645287953434021
+ },
+ "ankle (boot)": {
+  "precision": 0.8080495356037152,
+  "recall": 0.8862478777589134,
+  "f1": 0.8453441295546559,
+  "fa_per_h": 33.5084822098784,
+  "brier": 0.012910926604845087,
+  "f1_fold_sd": 0.02472431136758578
+ },
+ "wrist (glove)": {
+  "precision": 0.8128654970760234,
+  "recall": 0.7079796264855688,
+  "f1": 0.7568058076225045,
+  "fa_per_h": 25.942050743131663,
+  "brier": 0.018752830493853786,
+  "f1_fold_sd": 0.10681958388493594
+ },
+ "early fusion (all four)": {
+  "precision": 0.856140350877193,
+  "recall": 0.8285229202037352,
+  "f1": 0.8421052631578947,
+  "fa_per_h": 22.158835009758295,
+  "brier": 0.010940164258500468,
+  "f1_fold_sd": 0.11332562378545964
+ },
+ "late fusion (all four)": {
+  "precision": 0.8866328257191202,
+  "recall": 0.8896434634974533,
+  "f1": 0.888135593220339,
+  "fa_per_h": 18.105389581143974,
+  "brier": 0.00990851327187118,
+  "f1_fold_sd": 0.026824947914290628
+ },
+ "late fusion, waist missing": {
+  "precision": 0.8932874354561101,
+  "recall": 0.8811544991511036,
+  "f1": 0.8871794871794871,
+  "fa_per_h": 16.7542411049392,
+  "brier": 0.010065777881612474,
+  "f1_fold_sd": 0.030399844040618622
+ },
+ "late fusion, neck missing": {
+  "precision": 0.8937282229965157,
+  "recall": 0.8709677419354839,
+  "f1": 0.882201203783319,
+  "fa_per_h": 16.484011409698244,
+  "brier": 0.010910236503486449,
+  "f1_fold_sd": 0.03542197756070092
+ },
+ "late fusion, ankle missing": {
+  "precision": 0.8794326241134752,
+  "recall": 0.8421052631578947,
+  "f1": 0.8603642671292281,
+  "fa_per_h": 18.375619276384928,
+  "brier": 0.010595972411920222,
+  "f1_fold_sd": 0.049472100292013294
+ },
+ "late fusion, wrist missing": {
+  "precision": 0.8560126582278481,
+  "recall": 0.9185059422750425,
+  "f1": 0.8861588861588862,
+  "fa_per_h": 24.59090226692689,
+  "brier": 0.009976110631874058,
+  "f1_fold_sd": 0.03345160133589144
+ },
+ "calibration": {
+  "ece_raw": 0.026839371720221408,
+  "ece_isotonic": 0.002614405019501722,
+  "brier_raw": 0.00990851327187118,
+  "brier_isotonic": 0.008018736208508256
+ },
+ "event_level": {
+  "waist (vest/harness)": {
+   "event_recall": 0.9215686274509803,
+   "false_alarms_per_adl_hour": 5.406758448060075,
+   "fall_trials": 255,
+   "adl_trial_hours": 3.3291666666666666
+  },
+  "neck (helmet)": {
+   "event_recall": 0.9254901960784314,
+   "false_alarms_per_adl_hour": 1.802252816020025,
+   "fall_trials": 255,
+   "adl_trial_hours": 3.3291666666666666
+  },
+  "early fusion (all four)": {
+   "event_recall": 0.8941176470588236,
+   "false_alarms_per_adl_hour": 0.6007509386733417,
+   "fall_trials": 255,
+   "adl_trial_hours": 3.3291666666666666
+  },
+  "late fusion (all four)": {
+   "event_recall": 0.9803921568627451,
+   "false_alarms_per_adl_hour": 0.0,
+   "fall_trials": 255,
+   "adl_trial_hours": 3.3291666666666666
+  }
+ },
+ "event_level_strict": {
+  "waist (vest/harness)": {
+   "event_recall": 0.9137254901960784,
+   "false_alarms_per_hour": 5.625439487459958,
+   "false_alarms": 20,
+   "hours": 3.555277777777778,
+   "tolerance_windows": 2
+  },
+  "neck (helmet)": {
+   "event_recall": 0.9098039215686274,
+   "false_alarms_per_hour": 2.812719743729979,
+   "false_alarms": 10,
+   "hours": 3.555277777777778,
+   "tolerance_windows": 2
+  },
+  "early fusion (all four)": {
+   "event_recall": 0.8784313725490196,
+   "false_alarms_per_hour": 1.6876318462379873,
+   "false_alarms": 6,
+   "hours": 3.555277777777778,
+   "tolerance_windows": 2
+  },
+  "late fusion (all four)": {
+   "event_recall": 0.9686274509803922,
+   "false_alarms_per_hour": 0.8438159231189937,
+   "false_alarms": 3,
+   "hours": 3.555277777777778,
+   "tolerance_windows": 2
+  }
+ },
+ "meta": {
+  "windows": 13911,
+  "fall_windows": 589,
+  "subjects": 17,
+  "adl_hours": 3.7005555555555554
+ }
+}
