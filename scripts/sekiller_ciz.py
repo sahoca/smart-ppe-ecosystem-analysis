@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle, Ellipse
 
 FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sekiller")
+os.makedirs(FIG, exist_ok=True)
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9})
 
 
@@ -53,9 +54,9 @@ ax.text(7.65, 10.55, "BLE 5 star topology, vest = central (15 ms interval)", ha=
 box(ax, 5.3, 2.0, 4.7, 8.2, "", fc="white", lw=1.3)
 ax.text(7.65, 9.8, "Smart vest = body-area hub", ha="center", fontsize=8.5, fontweight="bold")
 ax.text(7.65, 9.05, "ECG, skin T, EDA, IMU, UWB tag,\nbreathing-zone CO/H$_2$S/O$_2$, PM", ha="center", fontsize=7)
-box(ax, 5.55, 7.55, 4.2, 1.2, "M4 Anomaly detection (falls, fainting)\non device + hub, < 75 ms decision", fc="0.88", fs=7.2)
+box(ax, 5.55, 7.55, 4.2, 1.2, "M4 Anomaly detection (falls, fainting)\non device + hub, ~58 ms after window", fc="0.88", fs=7.2)
 box(ax, 5.55, 6.15, 4.2, 1.2, "M5 PPE compliance: deterministic rules\n(contact, strap, hook, link status)", fc="0.88", fs=7.2)
-box(ax, 5.55, 4.75, 4.2, 1.2, "Hybrid fusion: calibrated module outputs\n+ rule overrides -> risk score 0-100", fc="0.88", fs=7.2)
+box(ax, 5.55, 4.75, 4.2, 1.2, "Hybrid fusion: calibrated module outputs\n+ rule overrides -> risk index 0-100", fc="0.88", fs=6.8)
 box(ax, 5.55, 2.35, 4.2, 2.0, "Local warning to the worker\n(haptic vest, helmet buzzer/LED)\nno network dependency", fc="0.75", fs=7.4, bold=True)
 arrow(ax, 7.65, 4.75, 7.65, 4.35)
 # network
@@ -67,7 +68,7 @@ arrow(ax, 10.0, 3.4, 10.7, 3.2)
 arrow(ax, 12.3, 8.2, 12.3, 7.2)
 arrow(ax, 12.3, 4.0, 12.3, 5.3)
 # server
-box(ax, 14.6, 9.0, 5.1, 1.4, "M1 Pre-accident risk score (history, trends)", fc="0.88", fs=7.3)
+box(ax, 14.6, 9.0, 5.1, 1.4, "M1 Composite risk index (history, trends)", fc="0.88", fs=7.3)
 box(ax, 14.6, 7.4, 5.1, 1.4, "M2 Equipment wear (harness strain,\nsensor drift, service life)", fc="0.88", fs=7.3)
 box(ax, 14.6, 5.8, 5.1, 1.4, "M3 Fatigue index (HRV, gait, grip, temp.)", fc="0.88", fs=7.3)
 box(ax, 14.6, 3.6, 5.1, 1.8, "Encrypted time-series store,\nrole-based access, audit log", fs=7.3)

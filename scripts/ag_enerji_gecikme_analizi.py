@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "..", "sekiller")
+os.makedirs(FIG, exist_ok=True)
 out = []
 
 
@@ -41,7 +42,7 @@ def sensitivity(sf, bw=125e3, nf=6.0):
     return -174 + 10 * math.log10(bw) + nf + SNR_REQ[sf]
 
 
-STATUS_B = 24   # periodic status: risk score, 7 PPE states, battery, position cell
+STATUS_B = 24   # periodic status: risk index, 7 PPE states, battery, position cell
 ALERT_B = 12    # critical alert: type, score, position, timestamp
 STATUS_PERIOD = 60.0
 DUTY = 0.01
@@ -117,7 +118,7 @@ emit("Notes: when the detecting device drives its own actuator, the BLE stages d
      "A secondary warning on the helmet buzzer is delivered at the helmet's next listening event: with a 15 ms "
      "interval and peripheral latency 29 this adds up to 450 ms (or 15 ms if the helmet runs with peripheral latency 0). "
      "From the onset of a fall, the 2 s analysis window, its 1 s step and the two-window confirmation rule of the "
-     "dataset evaluation add about 2-3 s before the decision.")
+     "dataset evaluation add about 3-4 s before the decision.")
 
 emit()
 emit("Path 2 (sensor to supervisor's mobile application) over LoRaWAN:")

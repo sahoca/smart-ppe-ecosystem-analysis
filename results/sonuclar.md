@@ -38,7 +38,7 @@ Path 1 (sensor to worker's own haptic/acoustic alarm), all on the body-area netw
 | Hub fusion rule / score update | 2 |
 | Hub drives the vest haptic motor (local GPIO) | 1 |
 | **Total estimated post-window budget** | **58** |
-Notes: when the detecting device drives its own actuator, the BLE stages drop out and the path is about 25 ms. A secondary warning on the helmet buzzer is delivered at the helmet's next listening event: with a 15 ms interval and peripheral latency 29 this adds up to 450 ms (or 15 ms if the helmet runs with peripheral latency 0). From the onset of a fall, the 2 s analysis window, its 1 s step and the two-window confirmation rule of the dataset evaluation add about 2-3 s before the decision.
+Notes: when the detecting device drives its own actuator, the BLE stages drop out and the path is about 25 ms. A secondary warning on the helmet buzzer is delivered at the helmet's next listening event: with a 15 ms interval and peripheral latency 29 this adds up to 450 ms (or 15 ms if the helmet runs with peripheral latency 0). From the onset of a fall, the 2 s analysis window, its 1 s step and the two-window confirmation rule of the dataset evaluation add about 3-4 s before the decision.
 
 Path 2 (sensor to supervisor's mobile application) over LoRaWAN:
 Single successful unconfirmed uplink at SF7: about 869 ms (body path 57 + ToA 62 + backhaul 100 + network/application server 150 + push 500, assumed).
