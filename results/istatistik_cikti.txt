@@ -1,0 +1,40 @@
+UP-Fall, window level (95% CI: subject cluster bootstrap)
+  waist (vest/harness): F1 0.816 [0.773, 0.853], PR-AUC 0.875 [0.836, 0.911]
+  neck (helmet): F1 0.835 [0.788, 0.876], PR-AUC 0.897 [0.860, 0.930]
+  ankle (boot): F1 0.845 [0.811, 0.877], PR-AUC 0.863 [0.816, 0.907]
+  wrist (glove): F1 0.757 [0.669, 0.817], PR-AUC 0.767 [0.640, 0.848]
+  early fusion (all four): F1 0.842 [0.765, 0.890], PR-AUC 0.902 [0.856, 0.937]
+  late fusion (all four): F1 0.888 [0.869, 0.907], PR-AUC 0.922 [0.895, 0.947]
+  late - waist (vest/harness): dF1 +0.072 [0.040, 0.106], subjects +16/-1, Wilcoxon p=0.0002 (Holm 0.0006), McNemar p=8.20e-18
+  late - neck (helmet): dF1 +0.053 [0.021, 0.089], subjects +13/-2, Wilcoxon p=0.0045 (Holm 0.0115), McNemar p=9.63e-11
+  late - ankle (boot): dF1 +0.043 [0.018, 0.067], subjects +14/-3, Wilcoxon p=0.0038 (Holm 0.0115), McNemar p=3.19e-07
+  late - wrist (glove): dF1 +0.131 [0.078, 0.215], subjects +16/-1, Wilcoxon p=0.0000 (Holm 0.0002), McNemar p=6.46e-21
+  late - early fusion (all four): dF1 +0.046 [0.004, 0.123], subjects +10/-5, Wilcoxon p=0.0649 (Holm 0.0649), McNemar p=1.46e-07
+UP-Fall, strict event level: late fusion 247/255 [0.939, 0.984], 3 FA in 3.56 h, rate CI [0.174, 2.466]
+  waist (vest/harness): 233/255 [0.873, 0.942], 20 FA, McNemar p=0.0001 (Holm 0.0004), FA rate p=0.0005
+  neck (helmet): 232/255 [0.868, 0.939], 10 FA, McNemar p=0.0003 (Holm 0.0005), FA rate p=0.0923
+  ankle (boot): 243/255 [0.920, 0.973], 10 FA, McNemar p=0.2891 (Holm 0.2891), FA rate p=0.0923
+  wrist (glove): 197/255 [0.717, 0.820], 12 FA, McNemar p=0.0000 (Holm 0.0000), FA rate p=0.0352
+  early fusion (all four): 224/255 [0.833, 0.913], 6 FA, McNemar p=0.0000 (Holm 0.0000), FA rate p=0.5078
+  sensitivity (threshold, tolerance): 0.3/1: 0.976, 17 FA; 0.3/2: 0.976, 17 FA; 0.3/3: 0.976, 16 FA; 0.4/1: 0.976, 6 FA; 0.4/2: 0.976, 6 FA; 0.4/3: 0.976, 6 FA; 0.5/1: 0.969, 3 FA; 0.5/2: 0.969, 3 FA; 0.5/3: 0.969, 3 FA; 0.6/1: 0.878, 1 FA; 0.6/2: 0.878, 1 FA; 0.6/3: 0.878, 1 FA; 0.7/1: 0.765, 1 FA; 0.7/2: 0.765, 1 FA; 0.7/3: 0.765, 1 FA
+  calibration ECE raw 0.0268 [0.022, 0.033], isotonic 0.0026 [0.002, 0.005], 15 bins 0.0270/0.0035
+WESAD (LOSO, 95% CI: subject cluster bootstrap)
+  ECG (HRV): F1 0.633 [0.555, 0.716], PR-AUC 0.672
+  EDA + skin temperature: F1 0.619 [0.529, 0.703], PR-AUC 0.715
+  Respiration + ACC: F1 0.655 [0.553, 0.756], PR-AUC 0.604
+  Vest sensors (ECG + EDA + temperature): F1 0.797 [0.688, 0.891], PR-AUC 0.892
+  Fused (all chest modalities): F1 0.852 [0.787, 0.906], PR-AUC 0.925
+  vest - ECG (HRV): dF1 +0.163 [0.060, 0.270], subjects +12/-3, Wilcoxon p=0.0302 (Holm 0.0603), McNemar p=1.82e-31
+  vest - EDA + skin temperature: dF1 +0.178 [0.069, 0.294], subjects +12/-3, Wilcoxon p=0.0084 (Holm 0.0251), McNemar p=3.64e-24
+  vest - Fused (all chest modalities): dF1 -0.055 [-0.128, 0.006], subjects +4/-9, Wilcoxon p=0.0869 (Holm 0.0869), McNemar p=1.83e-09
+  effect size late - waist (vest/harness): rank-biserial +0.93
+  effect size late - neck (helmet): rank-biserial +0.83
+  effect size late - ankle (boot): rank-biserial +0.76
+  effect size late - wrist (glove): rank-biserial +0.99
+  effect size late - early fusion (all four): rank-biserial +0.54
+  effect size vest - ECG (HRV): rank-biserial +0.63
+  effect size vest - EDA + skin temperature: rank-biserial +0.75
+  effect size vest - Fused (all chest modalities): rank-biserial -0.54
+Calibration upfall_late: raw ECE 0.0268 Brier 0.0099 slope 2.03 intercept -0.17; isotonic ECE 0.0026 Brier 0.0080 slope 0.95 intercept -0.05; platt ECE 0.0022 Brier 0.0079 slope 1.00 intercept -0.03
+Calibration wesad_vest: raw ECE 0.0692 Brier 0.0924 slope 1.15 intercept -0.44; isotonic ECE 0.0414 Brier 0.0943 slope 0.70 intercept -0.33; platt ECE 0.0535 Brier 0.0906 slope 0.89 intercept -0.07
+Pilot: 125 expected false alarms in 1000 h, exact 95% CI 104-149 (-17% / +19%)

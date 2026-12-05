@@ -10,6 +10,7 @@ Analysis code for the manuscript "An IoT-Based Smart Personal Protective Equipme
 | `scripts/dusme_upfall_deneyi.py` | Fall detection on UP-Fall: single devices, early and late fusion, missing devices, calibration, event-level evaluation (lenient and strict) | 4.5, Table 7 |
 | `scripts/stres_wesad_deneyi.py` | Stress detection on WESAD chest signals resampled to the vest rates, leave-one-subject-out, calibration, normalisation sensitivity | 4.5, Table 8 |
 | `scripts/sekiller_ciz.py` | Figures 1-4 | 3, 4 |
+| `scripts/istatistik_testleri.py` | Subject-level bootstrap confidence intervals, Wilcoxon and McNemar tests with Holm correction, Wilson and Poisson intervals, threshold and tolerance sensitivity, isotonic and Platt calibration with slope and intercept, reliability diagrams, pilot precision | 4.5, 5, 6.1 |
 | `results/` | Outputs of the runs reported in the paper | |
 
 ## Data
@@ -27,6 +28,7 @@ Python 3.13 with the packages in `requirements.txt`.
 python scripts/ag_enerji_gecikme_analizi.py
 python scripts/dusme_upfall_deneyi.py /path/to/CompleteDataSet.csv
 python scripts/stres_wesad_deneyi.py /path/to/WESAD
+python scripts/istatistik_testleri.py
 python scripts/sekiller_ciz.py
 ```
 

@@ -165,3 +165,6 @@ res["event_level_strict"] = evs
 res["meta"] = dict(windows=int(len(y)), fall_windows=int(y.sum()), subjects=int(len(set(groups))),
                    adl_hours=adl_hours)
 json.dump(res, open(os.path.join(HERE, "dusme_sonuclar.json"), "w"), indent=1)
+np.savez_compressed(os.path.join(HERE, "dusme_olasiliklar.npz"), y=y, groups=groups, act=act,
+                    trial=np.array([f"{a}_{b}_{c}" for a, b, c in trial]),
+                    **{k: v for k, v in probs.items()})
