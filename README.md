@@ -11,6 +11,7 @@ Analysis code for the manuscript "An IoT-Based Smart Personal Protective Equipme
 | `scripts/stres_wesad_deneyi.py` | Stress detection on WESAD chest signals resampled to the vest rates, leave-one-subject-out, calibration, normalisation sensitivity | 4.5, Table 8 |
 | `scripts/sekiller_ciz.py` | Figures 1-4 | 3, 4 |
 | `scripts/istatistik_testleri.py` | Subject-level bootstrap confidence intervals, Wilcoxon and McNemar tests with Holm correction, Wilson and Poisson intervals, threshold and tolerance sensitivity, isotonic and Platt calibration with slope and intercept, reliability diagrams, pilot precision | 4.5, 5, 6.1 |
+| `scripts/kucuk_orman_deneyi.py` | Reduced random forests (number and depth of trees limited) on the same folds: late-fusion F1 and estimated model size per device | 3.4, 6.4 |
 | `results/` | Outputs of the runs reported in the paper | |
 
 ## Data
@@ -29,6 +30,7 @@ python scripts/ag_enerji_gecikme_analizi.py
 python scripts/dusme_upfall_deneyi.py /path/to/CompleteDataSet.csv
 python scripts/stres_wesad_deneyi.py /path/to/WESAD
 python scripts/istatistik_testleri.py
+python scripts/kucuk_orman_deneyi.py /path/to/CompleteDataSet.csv
 python scripts/sekiller_ciz.py
 ```
 

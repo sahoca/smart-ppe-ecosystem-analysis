@@ -1,0 +1,57 @@
+{
+ "200 trees, depth unlimited": {
+  "f1_late": 0.888135593220339,
+  "f1_single": {
+   "waist (vest/harness)": 0.8157051282051282,
+   "neck (helmet)": 0.8354011579818031,
+   "ankle (boot)": 0.8453441295546559,
+   "wrist (glove)": 0.7568058076225045
+  },
+  "kb_per_device_max": 335.90234375,
+  "kb_per_device_mean": 245.54736328125
+ },
+ "50 trees, depth 10": {
+  "f1_late": 0.8726981585268214,
+  "f1_single": {
+   "waist (vest/harness)": 0.7969811320754717,
+   "neck (helmet)": 0.817629179331307,
+   "ankle (boot)": 0.7959331880900509,
+   "wrist (glove)": 0.7129485179407177
+  },
+  "kb_per_device_max": 48.091796875,
+  "kb_per_device_mean": 34.25732421875
+ },
+ "50 trees, depth 8": {
+  "f1_late": 0.8540706605222734,
+  "f1_single": {
+   "waist (vest/harness)": 0.7651677373304783,
+   "neck (helmet)": 0.8064046579330422,
+   "ankle (boot)": 0.7696514012303486,
+   "wrist (glove)": 0.6638358103326256
+  },
+  "kb_per_device_max": 33.75390625,
+  "kb_per_device_mean": 25.7919921875
+ },
+ "30 trees, depth 8": {
+  "f1_late": 0.851652574942352,
+  "f1_single": {
+   "waist (vest/harness)": 0.7627974044700793,
+   "neck (helmet)": 0.803218727139722,
+   "ankle (boot)": 0.7663043478260869,
+   "wrist (glove)": 0.6521739130434783
+  },
+  "kb_per_device_max": 20.6953125,
+  "kb_per_device_mean": 15.63671875
+ },
+ "20 trees, depth 6": {
+  "f1_late": 0.829992576095026,
+  "f1_single": {
+   "waist (vest/harness)": 0.7177835051546392,
+   "neck (helmet)": 0.759233926128591,
+   "ankle (boot)": 0.6627634660421545,
+   "wrist (glove)": 0.6090273363000636
+  },
+  "kb_per_device_max": 7.677734375,
+  "kb_per_device_mean": 6.33154296875
+ }
+}
