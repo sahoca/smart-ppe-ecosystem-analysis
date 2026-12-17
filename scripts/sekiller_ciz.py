@@ -126,7 +126,7 @@ for x, t in cols:
     ax.text(x + 1.4, 8.0, t, ha="center", fontsize=8, fontweight="bold")
 inputs = ["Helmet/boots/vest IMU\n100 Hz, 2 s window", "Vest ECG 250 Hz,\nEDA 4 Hz, skin T 1 Hz,\n60 s window", "Gas 1 Hz, PM 1 min in 10,\n10 s mean",
           "Wear, strap, hook,\nlink status (events)"]
-mods = ["Fall / fainting\nclassifier (edge)", "Stress / fatigue\nclassifier", "Exposure vs. limit\n(TWA, STEL, ceiling)", "Compliance\nrules"]
+mods = ["Fall / fainting\nclassifier (edge)", "Physiological strain\nclassifier", "Exposure vs. limit\n(TWA, STEL, ceiling)", "Compliance\nrules"]
 probs = ["p$_{fall}$ (Platt)", "p$_{strain}$ (Platt)", "e$_j$ = C$_j$ / limit$_j$\n(gas, PM)", "Compliance alert\n(not a term of R)"]
 for i in range(4):
     y = 6.1 - i * 1.7
