@@ -55,7 +55,7 @@ box(ax, 5.3, 2.0, 4.7, 8.2, "", fc="white", lw=1.3)
 ax.text(7.65, 9.8, "Smart vest = body-area hub", ha="center", fontsize=8.5, fontweight="bold")
 ax.text(7.65, 9.05, "ECG, skin T, EDA, IMU, UWB tag,\nbreathing-zone CO/H$_2$S/O$_2$, PM", ha="center", fontsize=7)
 box(ax, 5.55, 7.55, 4.2, 1.2, "M4 Anomaly detection (falls, fainting)\non device + hub, ~58 ms after window", fc="0.88", fs=7.2)
-box(ax, 5.55, 6.15, 4.2, 1.2, "M5 PPE compliance: deterministic rules\n(contact, strap, hook, link status)", fc="0.88", fs=7.2)
+box(ax, 5.55, 6.15, 4.2, 1.2, "M5 PPE compliance: deterministic rules\n(contact, strap, hook) -> separate alert", fc="0.88", fs=7.2)
 box(ax, 5.55, 4.75, 4.2, 1.2, "Hybrid fusion: calibrated module outputs\n+ rule overrides -> risk index 0-100", fc="0.88", fs=6.8)
 box(ax, 5.55, 2.35, 4.2, 2.0, "Local warning to the worker\n(haptic vest, helmet buzzer/LED)\nno network dependency", fc="0.75", fs=7.4, bold=True)
 arrow(ax, 7.65, 4.75, 7.65, 4.35)
@@ -69,7 +69,7 @@ arrow(ax, 12.3, 8.2, 12.3, 7.2)
 arrow(ax, 12.3, 4.0, 12.3, 5.3)
 # server
 box(ax, 14.6, 9.0, 5.1, 1.4, "M1 Composite risk index (history, trends)", fc="0.88", fs=7.3)
-box(ax, 14.6, 7.4, 5.1, 1.4, "M2 Equipment wear (harness strain,\nsensor drift, service life)", fc="0.88", fs=7.3)
+box(ax, 14.6, 7.4, 5.1, 1.4, "M2 Equipment wear (harness arrest\nevents, load cycles, inspection)", fc="0.88", fs=7.3)
 box(ax, 14.6, 5.8, 5.1, 1.4, "M3 Fatigue index (HRV, gait, grip, temp.)", fc="0.88", fs=7.3)
 box(ax, 14.6, 3.6, 5.1, 1.8, "Encrypted time-series store,\nrole-based access, audit log", fs=7.3)
 box(ax, 14.6, 1.0, 5.1, 2.2, "Supervisor mobile app + dashboard\n(digital-twin risk map)", fc="0.75", fs=7.5, bold=True)
@@ -120,14 +120,14 @@ fig, ax = plt.subplots(figsize=(10, 4.2))
 ax.set_xlim(0, 20)
 ax.set_ylim(0, 8.4)
 ax.axis("off")
-cols = [(0.2, "Per-device\nwindows"), (4.3, "Device-level\nfeatures / models"), (8.6, "Calibrated module\nprobabilities"),
+cols = [(0.2, "Per-device\nwindows"), (4.3, "Device-level\nfeatures / models"), (8.6, "Module outputs\n(calibrated)"),
         (13.0, "Hybrid fusion"), (17.0, "Output to\nworker / supervisor")]
 for x, t in cols:
     ax.text(x + 1.4, 8.0, t, ha="center", fontsize=8, fontweight="bold")
 inputs = ["Helmet/boots/vest IMU\n100 Hz, 2 s window", "Vest ECG 250 Hz,\nEDA 4 Hz, 60 s window", "Gas, PM, temperature\n1 Hz, 10 s mean",
           "Wear, strap, hook,\nlink status (events)"]
 mods = ["Fall / fainting\nclassifier (edge)", "Stress / fatigue\nclassifier", "Exposure vs. limit\n(TWA, STEL, ceiling)", "Compliance\nrules"]
-probs = ["p$_{fall}$ (isotonic)", "p$_{strain}$ (isotonic)", "e$_{gas}$ = C / limit", "c = 0 / 1"]
+probs = ["p$_{fall}$ (isotonic)", "p$_{strain}$ (Platt)", "e$_{gas}$ = C / limit", "Compliance alert\n(not a term of R)"]
 for i in range(4):
     y = 6.1 - i * 1.7
     box(ax, 0.2, y, 2.9, 1.25, inputs[i], fs=7)
@@ -135,13 +135,18 @@ for i in range(4):
     box(ax, 8.6, y, 2.9, 1.25, probs[i], fs=7.5)
     arrow(ax, 3.1, y + 0.62, 4.3, y + 0.62)
     arrow(ax, 7.2, y + 0.62, 8.6, y + 0.62)
-    arrow(ax, 11.5, y + 0.62, 13.0, 3.9)
-box(ax, 13.0, 1.4, 3.3, 5.0,
+    if i < 3:
+        arrow(ax, 11.5, y + 0.62, 13.0, 4.4)
+box(ax, 13.0, 2.4, 3.3, 4.0,
     "Risk index R = 100 x\n[1 - prod(1 - w$_i$ q$_i$)]\n(heuristic, w$_i$ = 1 initially)\n\nOverrides: R = 100 if\nfall detected, gas >= limit\nor harness unhooked\nat height\n\nMissing device: term\ndropped, flag 'degraded'", fs=7.2)
 box(ax, 17.0, 4.6, 2.8, 1.6, "Worker: haptic +\nbuzzer if R >= 70", fc="0.75", fs=7.3)
-box(ax, 17.0, 2.2, 2.8, 1.6, "Supervisor: R, top\ncontributing factor", fc="0.75", fs=7.3)
-arrow(ax, 16.3, 4.6, 17.0, 5.3)
-arrow(ax, 16.3, 3.2, 17.0, 3.0)
+box(ax, 17.0, 2.5, 2.8, 1.5, "Supervisor: R, top\ncontributing factor", fc="0.75", fs=7.3)
+box(ax, 17.0, 0.55, 2.8, 1.5, "Worker + supervisor:\ncompliance alert", fc="0.75", fs=7.3)
+arrow(ax, 16.3, 5.0, 17.0, 5.3)
+arrow(ax, 16.3, 3.2, 17.0, 3.25)
+arrow(ax, 11.5, 1.3, 17.0, 1.3)
+arrow(ax, 11.5, 2.0, 13.0, 2.8, ls="--")
+ax.text(14.65, 2.25, "override: harness unhooked at height", fontsize=6.6, ha="center", va="top", style="italic")
 plt.savefig(os.path.join(FIG, "fig3_fusion_pipeline.png"), dpi=300, bbox_inches="tight")
 plt.close()
 print("ok")

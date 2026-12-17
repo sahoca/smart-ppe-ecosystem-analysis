@@ -1,6 +1,6 @@
 # Smart PPE Ecosystem: analysis scripts
 
-Analysis code for the manuscript "An IoT-Based Smart Personal Protective Equipment Ecosystem for Proactive Occupational Safety: System Architecture and Quantitative Evaluation" (El-Cezerî Journal of Science and Engineering, manuscript 2049915, revision R1).
+Analysis code for the manuscript "An IoT-Based Smart Personal Protective Equipment Ecosystem for Proactive Occupational Safety: System Architecture and Quantitative Evaluation" (El-Cezerî Journal of Science and Engineering, manuscript 2049915).
 
 ## Contents
 
