@@ -124,10 +124,10 @@ cols = [(0.2, "Per-device\nwindows"), (4.3, "Device-level\nfeatures / models"), 
         (13.0, "Hybrid fusion"), (17.0, "Output to\nworker / supervisor")]
 for x, t in cols:
     ax.text(x + 1.4, 8.0, t, ha="center", fontsize=8, fontweight="bold")
-inputs = ["Helmet/boots/vest IMU\n100 Hz, 2 s window", "Vest ECG 250 Hz,\nEDA 4 Hz, 60 s window", "Gas, PM, temperature\n1 Hz, 10 s mean",
+inputs = ["Helmet/boots/vest IMU\n100 Hz, 2 s window", "Vest ECG 250 Hz,\nEDA 4 Hz, skin T 1 Hz,\n60 s window", "Gas 1 Hz, PM 1 min in 10,\n10 s mean",
           "Wear, strap, hook,\nlink status (events)"]
 mods = ["Fall / fainting\nclassifier (edge)", "Stress / fatigue\nclassifier", "Exposure vs. limit\n(TWA, STEL, ceiling)", "Compliance\nrules"]
-probs = ["p$_{fall}$ (isotonic)", "p$_{strain}$ (Platt)", "e$_{gas}$ = C / limit", "Compliance alert\n(not a term of R)"]
+probs = ["p$_{fall}$ (Platt)", "p$_{strain}$ (Platt)", "e$_j$ = C$_j$ / limit$_j$\n(gas, PM)", "Compliance alert\n(not a term of R)"]
 for i in range(4):
     y = 6.1 - i * 1.7
     box(ax, 0.2, y, 2.9, 1.25, inputs[i], fs=7)
@@ -140,7 +140,7 @@ for i in range(4):
 box(ax, 13.0, 2.4, 3.3, 4.0,
     "Risk index R = 100 x\n[1 - prod(1 - w$_i$ q$_i$)]\n(heuristic, w$_i$ = 1 initially)\n\nOverrides: R = 100 if\nfall detected, gas >= limit\nor harness unhooked\nat height\n\nMissing device: term\ndropped, flag 'degraded'", fs=7.2)
 box(ax, 17.0, 4.6, 2.8, 1.6, "Worker: haptic +\nbuzzer if R >= 70", fc="0.75", fs=7.3)
-box(ax, 17.0, 2.5, 2.8, 1.5, "Supervisor: R, top\ncontributing factor", fc="0.75", fs=7.3)
+box(ax, 17.0, 2.5, 2.8, 1.5, "Supervisor if R >= 40:\nR, top factor", fc="0.75", fs=7.3)
 box(ax, 17.0, 0.55, 2.8, 1.5, "Worker + supervisor:\ncompliance alert", fc="0.75", fs=7.3)
 arrow(ax, 16.3, 5.0, 17.0, 5.3)
 arrow(ax, 16.3, 3.2, 17.0, 3.25)
